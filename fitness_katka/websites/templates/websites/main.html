@@ -1,0 +1,201 @@
+{% extends 'websites/layout.html' %}
+
+{% block title %}
+Fitness Katka — Osobní trenérka
+{% endblock %}
+
+<!-- {% load static %}
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness Katka — Osobní trenérka</title>
+  <meta name="description" content="Fitness trenérka zaměřená na hubnutí žen, formování těla a cvičení po porodu. Osobní trénink v Praze." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'websites/css/style.css' %}" />
+</head>
+<body> -->
+
+  <!-- NAVBAR -->
+  <!-- <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="logo text-gradient">Fitness Katka</a>
+      <div class="nav-links">
+        <a href="#hero">Domů</a>
+        <a href="#services">Služby</a>
+        <a href="#about">O mně</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#contact">Kontakt</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Domluvit trénink</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#hero">Domů</a>
+      <a href="#services">Služby</a>
+      <a href="#about">O mně</a>
+      <a href="#gallery">Galerie</a>
+      <a href="#contact" class="btn btn-primary">Kontakt</a>
+    </div>
+  </nav> -->
+{% block content %}
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero-bg">
+      <img src="{% static 'images/hero-fitness.jpg' %}" alt="Fitness trenérka v posilovně" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <p class="eyebrow reveal">Osobní trenérka</p>
+      <h1 class="reveal">Zařaďte pohyb<br><span class="text-gradient">do životního stylu</span></h1>
+      <p class="lead reveal">Fitness trenérka zaměřená na hubnutí žen a formování těla pomocí silového a aerobního tréninku. Cvičení musí hlavně bavit!</p>
+      <div class="hero-cta reveal">
+        <a href="#services" class="btn btn-primary btn-lg">Zobrazit služby</a>
+        <a href="#contact" class="btn btn-outline btn-lg">Kontaktujte mě</a>
+      </div>
+    </div>
+    <div class="scroll-indicator"><span></span></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow center">Nabídka</p>
+        <h2 class="center">Moje <span class="text-gradient">služby</span></h2>
+      </div>
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg>
+          </div>
+          <h3>Osobní trénink</h3>
+          <p>Individuální tréninkový plán zaměřený na vaše cíle. Správná technika, motivace a výsledky.</p>
+          <div class="service-price"><span class="text-gradient">650 Kč</span><small>/ hodina</small></div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Balíček 10 lekcí</h3>
+          <p>Přijďte si zatrénovat pravidelně! 10 lekcí za zvýhodněnou cenu s kompletním vedením.</p>
+          <div class="service-price"><span class="text-gradient">6 000 Kč</span><small>/ 10 lekcí</small></div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>
+          </div>
+          <h3>Jídelníček na míru</h3>
+          <p>Individuální výživový plán pro optimální výsledky. Víte co, kdy a kolik jíst.</p>
+          <div class="service-price"><span class="text-gradient">1 500 Kč</span></div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg>
+          </div>
+          <h3>Cvičení po porodu</h3>
+          <p>Šetrné cvičení zaměřené na regeneraci a postupné posilování po porodu.</p>
+          <div class="service-price"><span class="text-gradient">650 Kč</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section section-alt">
+    <div class="container about-grid">
+      <div class="about-image reveal">
+        <img src="{% static 'images/hero.jpg' %}" alt="Trénink s činkami" />
+        <div class="about-image-frame"></div>
+      </div>
+      <div class="about-content reveal">
+        <p class="eyebrow">O mně</p>
+        <h2>Fitness je můj<br><span class="text-gradient">způsob života</span></h2>
+        <p class="lead">Jsem fitness trenérka zaměřená převážně na hubnutí žen a formování těla pomocí silového a aerobního tréninku. Specializuji se také na cvičení po porodu a rehabilitační cvičení.</p>
+        <p>Mojí zásadou je, že cvičení musí hlavně bavit. Společně najdeme cestu k vaší vysněné postavě a zdravějšímu životnímu stylu. Každý trénink přizpůsobím vašim možnostem a cílům.</p>
+        <blockquote>
+          <p>„Když něco opravdu chceš, celý vesmír se spojí, abys to mohl uskutečnit."</p>
+          <footer>— Paulo Coelho</footer>
+        </blockquote>
+        <div class="stats">
+          <div><div class="stat-value text-gradient">500+</div><div class="stat-label">Klientek</div></div>
+          <div><div class="stat-value text-gradient">10+</div><div class="stat-label">Let praxe</div></div>
+          <div><div class="stat-value text-gradient">100%</div><div class="stat-label">Nasazení</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow center">Inspirace</p>
+        <h2 class="center"><span class="text-gradient">Galerie</span></h2>
+      </div>
+      <div class="gallery">
+        <figure class="gallery-item gallery-big reveal">
+          <img src="{% static 'images/leg.jpg' %}" alt="Trénink v posilovně" />
+          <figcaption>Trénink v posilovně</figcaption>
+        </figure>
+        <figure class="gallery-item reveal">
+          <img src="{% static 'images/food-prep.jpg' %}" alt="Zdravá strava" />
+          <figcaption>Zdravá strava</figcaption>
+        </figure>
+        <figure class="gallery-item reveal">
+          <img src="{% static 'images/bottom.jpg' %}" alt="Silový trénink" />
+          <figcaption>Silový trénink</figcaption>
+        </figure>
+        <figure class="gallery-item reveal">
+          <img src="{% static 'images/back.jpg' %}" alt="Silový trénink" />
+          <figcaption>Silový trénink</figcaption>
+        </figure>
+        <figure class="gallery-item reveal">
+          <img src="{% static 'images/Roastbeef.jpg' %}" alt="Silový trénink" />
+          <figcaption>Silový trénink</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section section-alt">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <p class="eyebrow">Kontakt</p>
+        <h2>Pojďme do toho<br><span class="text-gradient">společně</span></h2>
+        <p class="lead">Máte zájem o osobní trénink, sestavení jídelníčku nebo skupinové lekce? Neváhejte mě kontaktovat!</p>
+        <ul class="contact-list">
+          <li><a href="tel:+420123456789"><span class="ci">📞</span><div><small>Telefon</small><strong>+420 604 265 208</strong></div></a></li>
+          <li><a href="mailto:info@fitness-katka.cz"><span class="ci">✉️</span><div><small>E-mail</small><strong>smetac001@gmail.com</strong></div></a></li>
+          <li><a href="https://mapy.com/cs/turisticka?q=plavecky%20areal%20klise&x=14.0093817&y=50.6673008&z=18" target="_blank"><span class="ci">📍</span><div><small>Lokalita</small><strong>Ústí nad Labem</strong></div></a></li>
+          <li><a href="https://www.instagram.com/fitnesskatka/?hl=cs" target="_blank"><span class="ci">📷</span><div><small>Instagram</small><strong>@fitnesskatka</strong></div></a></li>
+          <li><a href="https://www.facebook.com/katkafitness/?locale=cs_CZ" target="_blank"><span class="ci">🌐</span><div><small>Facebook</small><strong>@katkafitness</strong></div></a></li>
+        </ul>
+      </div>
+
+      <!-- <div>
+        <a href="{% url 'websites:booking_calendar' %}" class="btn btn-primary btn-lg">Rezervovat trénink</a>
+      </div> -->
+    </div>
+  </section>
+{% endblock %}
+  <!-- FOOTER -->
+  <!-- <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#hero" class="logo text-gradient">Fitness Katka</a>
+      <p>© <span id="year"></span> Fitness Katka. Všechna práva vyhrazena.</p>
+    </div>
+  </footer> -->
+
+  <script src="{% static 'websites/js/app.js' %}"></script>
+</body>
+</html>

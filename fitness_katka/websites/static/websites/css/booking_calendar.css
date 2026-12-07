@@ -1,0 +1,189 @@
+/* page offset when using fixed navbar so content isn't hidden */
+.page-offset{padding-top:6.5rem}
+
+.booking-calendar {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.calendar-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.calendar-nav {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #f1f1f1;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.calendar-nav:hover {
+    background: #e3e3e3;
+}
+
+
+/* Dny v týdnu */
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.calendar-weekdays .weekend {
+    color: #d66;
+}
+
+
+/* Čísla dnů */
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 10px;
+    background: #f5f5f5;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.calendar-day:hover:not(:disabled) {
+    background: #ddd;
+    transform: translateY(-2px);
+}
+
+
+/* Víkend */
+
+.calendar-day.weekend {
+    background: #fff0f0;
+    color: #c55;
+}
+
+
+/* Svátek */
+
+.calendar-day.holiday {
+    background: #e1ca1df6;
+    color: #c33;
+    font-weight: 700;
+}
+
+
+/* Pokud je svátek zároveň víkend */
+
+.calendar-day.weekend.holiday {
+    background: #ffd6d6;
+}
+
+
+/* Dnešek */
+
+.calendar-day.today {
+    outline: 2px solid #333;
+    font-weight: 700;
+}
+
+
+/* Minulé dny */
+
+.calendar-day.past {
+    opacity: 0.35;
+    cursor: default;
+}
+
+
+/* Prázdná políčka */
+
+.calendar-day.empty {
+    background: transparent;
+    cursor: default;
+}
+
+
+/* Dostupné časy */
+
+.booking-times {
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+.booking-times h2 {
+    margin-bottom: 15px;
+}
+
+.times-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.time-button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #68e143;
+    cursor: pointer;
+}
+
+.time-button:hover:not(:disabled) {
+    background: #bdebc7;
+}
+
+.time-button.booked {
+    background: #f5cccc;
+    color: #b52b2b;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+
+/* Rezervační formulář */
+
+.reservation-form {
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.reservation-form input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.reservation-form button {
+    margin-top: 10px;
+}
+
+.booking-message {
+    max-width: 500px;
+    margin: 20px auto;
+}

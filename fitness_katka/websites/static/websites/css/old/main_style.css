@@ -1,0 +1,349 @@
+.about-me {
+    height: 70vh;
+    margin-top: 170px;
+}
+
+.me {
+    display: flex;
+    margin: 170px 0 130px 0;
+}
+
+.photo .square {
+    background-color: #36392F;
+    border-radius: 0 20px 20px 0;
+    top: 17px;
+    width: 485px;
+    height: 200px;
+    position: relative;
+    z-index: -1;
+}
+
+.me .photo > img {
+    width: 400px;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 40px;
+    margin-top: 115px;
+}
+
+.introduction {
+    padding-left: 30px;
+    color: #bd9bac;
+    width: 50%;
+    font-size: 1.2em;
+}
+
+.introduction h2 {
+    line-height: 3em;
+}
+
+.introduction ul li {
+    line-height: 1.5em;
+}
+
+@media only screen and (max-width: 600px) {
+    .me {
+        flex-direction: column;
+        margin-bottom: 20px;
+    }
+
+    .introduction {
+        width: 100%;
+    }
+
+    .photo .square {
+        display: none;
+    }
+
+    .me .photo > img {
+        max-width: -webkit-fill-available;
+        position: relative;
+        width: 100%;
+        margin: 0px;
+        top: 0px;
+        left: 0px;
+        border-radius: 0%;
+        box-shadow: 0 0 10px 0px aliceblue
+    }
+}
+
+
+/* --- OFFERS --- */
+.offers {
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 50px;
+    gap: 20px;
+}
+
+.offers > div {
+    max-width: 250px;
+    height: 300px;
+    padding: 10px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.offers > div > h2 {
+    margin-bottom: 2em;
+}
+
+.first {
+    background-color: #FFBECF;
+}
+
+.second {
+    background-color: #FFBECF;
+}
+
+.third {
+    background-color: #FFBECF;
+}
+
+.cost {
+    display: inline-flex;
+    margin-top: 25px;
+    align-items: center;
+    width: 100%;
+    justify-content: center;
+}
+
+.cost h3 {
+    width: 25%;
+}
+
+.cost p {
+    margin-left: 10px;
+}
+
+/* --- OFFERS mobile --- */
+@media only screen and (max-width: 600px) {
+    .offers {
+        flex-direction: column;
+        height: 100%;
+        padding: 0px;
+        margin-bottom: 5em;
+    }
+
+    .offers > div {
+        height: 100%;
+    }
+
+    .offers > div h2 {
+        margin-bottom: 1em;
+    }
+}
+
+/* --- Photo --- */
+.photo-section {
+    height: 100vh;
+    background-color: #011218;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.photo-section #text #first {
+    font-family: cursive;
+    font-style: italic;
+    font-size: 3.5em;
+    color: #bd9bac;
+}
+
+.photo-section #text #second {
+    text-align: end;
+    font-size: 1.5em;
+    font-style: italic;
+    margin-top: 1em;
+    color: #bd9bac;
+}
+
+.photo-section div {
+    width: 50%;
+    text-align: center;
+    padding: 20px;
+}
+
+.photo-section img {
+    height: 95%;
+    width: 40%;
+    box-shadow: 0 0 8px 1px grey;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* --- PHOTO Mobile --- */
+@media only screen and (max-width: 600px) {
+    .photo-section {
+        margin-top: 20px;
+        flex-direction: column-reverse;
+    }
+
+    .photo-section #text {
+        width: 100%;
+        padding: 20px;
+        margin-top: 10px;
+    }
+
+    .photo-section #text #first {
+        font-size: 1.8em;
+    }
+
+    .photo-section #text #second {
+        font-size: 1em;
+        margin-bottom: 3em;
+    }
+
+    .photo-section img {
+        width: 100%;
+        box-shadow: none;
+    }
+}
+
+
+/* --- Icons --- */
+.icons {
+    padding: 20px 260px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px 20px;
+    grid-template-areas:
+    "food tabata fitness"
+    "cardio weight-loss food-aditives";
+    justify-content: space-evenly;
+    align-content: space-evenly;
+    justify-items: center;
+    align-items: center;
+}
+
+.food {
+    grid-area: food;
+}
+
+.tabata {
+    grid-area: tabata;
+}
+
+.fitness {
+    grid-area: fitness;
+}
+
+.cardio {
+    grid-area: cardio;
+}
+
+.weight-loss {
+    grid-area: weight-loss;
+}
+
+.food-aditives {
+    grid-area: food-aditives;
+}
+
+.icons > div {
+    width: 170px;
+    height: 180px;
+    border: 4px solid #F7A7BC;
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.icons > div > p {
+    text-transform: uppercase;
+    line-height: 4em;
+}
+
+.icons-background {
+    margin: 20px auto;
+    width: 500px;
+    border-radius: 50%;
+    height: 500px;
+    position: relative;
+    top: -10px;
+    z-index: -1;
+}
+
+.icons-background img {
+    width: 100%;
+    border-radius: 50%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.reference {
+    display: flex;
+    max-width: 800px;
+    margin-top: 20px;
+    margin-left: 1em;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 1.5s ease;
+}
+
+.reference:nth-child(2n) {
+    margin-left: 20em;
+}
+
+
+.reference img {
+    width: 80px;
+    border-radius: 50%;
+    margin: 10px;
+    height: 100%;
+}
+
+.reference p {
+    color: white;
+    margin-top: 10px;
+}
+
+.show {
+    transform: translateY(0px);
+    opacity: 1;
+    box-shadow: 0 0 5px 2px darkcyan;
+}
+
+
+/* --- ICONS mobile --- */
+@media only screen and (max-width: 600px) {
+    .icons {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr 1fr;
+        grid-template-areas:
+        "food tabata"
+        "fitness cardio"
+        "weight-loss food-aditives";
+        padding: 10px;
+    }
+
+    .icons > div {
+        max-width: 140px;
+        height: 140px;
+    }
+
+    .icons-background {
+        width: 100%;
+        height: 350px;
+    }
+
+    .reference {
+        transform: translateY(0px);
+        margin-left: 0px;
+    }
+
+    .show {
+        transition: none;
+        box-shadow: none;
+    }
+
+    .reference:nth-child(2n) {
+        margin-left: 0em;
+    }
+}

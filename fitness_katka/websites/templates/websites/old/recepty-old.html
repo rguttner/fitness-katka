@@ -1,0 +1,55 @@
+{% extends 'websites/layout.html'%}
+{% load static %}
+{% block style %}
+<link rel="stylesheet" href="{% static 'websites/css/recepty_style.css' %}">
+<link rel="stylesheet" href="{% static 'websites/css/layout_style.css' %}">
+{% endblock %}
+
+{% block title %} Recepty {% endblock %}
+
+{% block content %}
+
+<h1>Recepty</h1>
+<h3>Na stravě to všechno stojí. Tvoří 70-80 % celkového úspěchu při proměně vašeho těla. Ať už chcete hubnout či naopak
+    nabírat. Ne nadarmo se říká, že se ke štíhlé postavě musíte projíst. Jen musíte vědět, jak si jídelníček správně
+    nastavit. Váš jídelníček by měl být vyvážený a měl by mít dostatek kalorií, které vaše tělo potřebuje na svůj
+    provoz včetně plánovaného pohybu a práce, kterou vykonáváte. Pro inspiraci několik receptů na jídla, která jsou
+    zdravá a budou vám i chutnat!</h3>
+<div class="recepty-grid">
+    {% for item in images %}
+    <div id="parentdiv">
+        <a href="{% url 'websites:recept_detail' recept_id=item.id %}">
+            <img src="{{ item.image.url }}" alt="food">
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+<footer>
+    <div class="social">
+        <p>Tel: 604 265 208</p>
+        <p>E-mail: smetac001@gmail.com</p>
+        <a href="https://www.instagram.com/fitnesskatka/?hl=cs"><img src="../../static/websites/media/instagram.svg"
+                                                                     alt="IG"></a>
+        <a href="https://www.facebook.com/katkafitness/"><img src="../../static/websites/media/facebook.svg"
+                                                              alt="FB"></a>
+    </div>
+    <div class="location">
+        <p>Adresa:</p>
+        <p>Masarykova 24, 400 01 Ústí nad Labem-město-Ústí nad Labem-centrum</p>
+        <p>Otevírací doba:</p>
+        <p>
+            pondělí 6–21<br>
+            úterý 6–21<br>
+            středa 6–21<br>
+            čtvrtek 6–21<br>
+            pátek 6–21<br>
+            sobota 8–21<br>
+            neděle 8–21<br>
+        </p>
+    </div>
+</footer>
+
+<script src="../../static/websites/js/recepty-mouseover.js"></script>
+
+{% endblock %}

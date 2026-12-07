@@ -1,0 +1,57 @@
+h1 {
+    text-align: center;
+    margin-top: 110px;
+    color: white;
+}
+
+h3 {
+    color: white;
+    text-align: center;
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+.recepty-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-auto-flow: row;
+    grid-gap: 20px;
+    padding: 20px;
+    max-width: 1025px;
+    margin: auto;
+}
+
+#parentdiv {
+    overflow: hidden;
+}
+
+.recepty-grid div {
+    margin: auto;
+    height: 251px;
+    background: #000000;
+    border-radius: 5px;
+}
+
+.recepty-grid div img {
+    width: 300px;
+    opacity: 75%;
+    border-radius: 5px;
+}
+
+/* --- Recepty - Mobile --- */
+@media only screen and (max-width: 600px) {
+    .recepty-grid {
+        grid-template-columns: 1fr 1fr;
+        padding: 10px;
+        grid-gap: 10px;
+        row-gap: 15px;
+    }
+
+    #parentdiv {
+        height: 112px;
+    }
+
+    .recepty-grid div img {
+        width: 135px;
+    }
+}

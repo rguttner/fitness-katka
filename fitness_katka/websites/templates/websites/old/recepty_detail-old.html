@@ -1,0 +1,49 @@
+{% extends 'websites/layout.html'%}
+{% load static %}
+{% block style %}
+<link rel="stylesheet" href="{% static 'websites/css/recept_detail.css' %}">
+<link rel="stylesheet" href="{% static 'websites/css/layout_style.css' %}">
+{% endblock %}
+
+{% block title %} Recept {% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <div class="Header">
+        <h1>{{ recept.nazev_receptu }}</h1>
+    </div>
+    <div class="img">
+        <img src="{{ recept.image.url }}" alt="food">
+    </div>
+    <div class="popis">
+        <p>{{ recept.recept }}</p>
+    </div>
+</div>
+
+<footer>
+    <div class="social">
+        <p>Tel: 604 265 208</p>
+        <p>E-mail: smetac001@gmail.com</p>
+        <a href="https://www.instagram.com/fitnesskatka/?hl=cs"><img src="../../static/websites/media/instagram.svg"
+                                                                     alt="IG"></a>
+        <a href="https://www.facebook.com/katkafitness/"><img src="../../static/websites/media/facebook.svg"
+                                                              alt="FB"></a>
+    </div>
+    <div class="location">
+        <p>Adresa:</p>
+        <p>Masarykova 24, 400 01 Ústí nad Labem-město-Ústí nad Labem-centrum</p>
+        <p>Otevírací doba:</p>
+        <p>
+            pondělí 6–21<br>
+            úterý 6–21<br>
+            středa 6–21<br>
+            čtvrtek 6–21<br>
+            pátek 6–21<br>
+            sobota 8–21<br>
+            neděle 8–21<br>
+        </p>
+    </div>
+</footer>
+
+{% endblock %}

@@ -1,0 +1,249 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+
+body {
+    background-color: #011218;
+
+}
+
+/* ---  NAV BAR --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    z-index: 999;
+    transition: all 500ms ease-in-out;
+}
+
+#logo img {
+    height: 100px;
+    padding: 10px;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: space-around;
+    gap: 5px;
+}
+
+.nav-links li {
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    transition: 0.5s;
+    color: #000000;
+    font-size: 1.5em;
+    padding: 10px 20px;
+    z-index: 1;
+    letter-spacing: .1em;
+    overflow: hidden;
+    border: 2px solid black;
+}
+
+.nav-links a:hover {
+    color: black;
+    box-shadow: 0 0 1px gray,
+    0 0 10px grey,
+    0 0 10px grey,
+    0 0 10px grey,
+    0 0 20px grey;
+}
+
+.nav-links a::before {
+    content: '';
+    position: absolute;
+    top: 0px;
+    left: -50px;
+    width: 0;
+    height: 100%;
+    background: gainsboro;
+    transform: skewX(35deg);
+    z-index: -1;
+    transition: 1s;
+}
+
+.nav-links a:hover:before {
+    width: 100%;
+}
+
+.burger {
+    display: none;
+}
+
+/* --- Nav-bar - Mobile --- */
+@media only screen and (max-width: 600px) {
+    .nav-links {
+        display: none;
+    }
+
+    .nav-links.active {
+        position: absolute;
+        top: 6.5em;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-content: center;
+        background-color: white;
+        transition: 0.5s ease-in-out;
+    }
+
+    .nav-links li.active {
+        text-align: center;
+        transition: 0.5s ease-in-out;
+    }
+
+    .nav-links a.active {
+        display: block;
+        border: none;
+        transition: 0.5s ease-in-out;
+    }
+
+    .burger {
+        display: block;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        -webkit-transition: all 0.3s ease-in-out;
+        transition: all 0.3s ease-in-out;
+        background-color: black;
+    }
+
+    .burger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .burger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .burger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+/* --- nav bar scroll JS --- */
+.scroll-down nav {
+    transform: translate3d(0px, -100%, 0px);
+}
+
+.scroll-up nav {
+    filter: drop-shadow(0 -10px 20px rgb(170, 170, 170));
+}
+
+
+/* --- FOOTER --- */
+footer {
+    height: 50vh;
+    background-color: #747d69;
+    display: flex;
+    justify-items: center;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.social {
+    width: 300px;
+    text-align: center;
+    font-size: 1.2em;
+    line-height: 2em;
+    padding: 10px;
+}
+
+.social img {
+    margin-top: 10px;
+}
+
+.location {
+    width: 300px;
+    text-align: center;
+    font-size: 1em;
+    line-height: 1.5em;
+    padding: 10px;
+}
+
+.contact {
+    width: 300px;
+    height: 100%;
+    padding: 10px;
+    /*display: flex;*/
+    flex-direction: column;
+    display: none;
+}
+
+.contact form {
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    height: 100%;
+}
+
+.contact form label {
+    display: none;
+}
+
+.contact form input {
+    margin-bottom: 10px;
+}
+
+.contact form input, textarea {
+    width: 100%;
+    border: none;
+    background: black;
+    opacity: 0.4;
+    padding: 5px;
+    color: white;
+}
+
+.contact form textarea {
+    max-width: 280px;
+    max-height: 163px;
+}
+
+#btn {
+    background: black;
+    color: white;
+    border-radius: 0 0 5px 5px;
+    height: 30px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#btn:hover {
+    box-shadow: 0px 0px 7px 1px grey inset;
+}
+
+/* --- FOOTER mobile --- */
+@media only screen and (max-width: 600px) {
+    footer {
+        height: 100%;
+        flex-direction: column;
+    }
+
+    .contact {
+        width: 100%;
+    }
+
+    .contact form textarea {
+        max-width: 100%;
+    }
+}

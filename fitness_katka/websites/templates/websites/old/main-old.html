@@ -1,0 +1,142 @@
+{% extends 'websites/layout.html'%}
+{% load static %}
+{% block style %}
+<link rel="stylesheet" href="{% static 'websites/css/main_style.css' %}">
+<link rel="stylesheet" href="{% static 'websites/css/layout_style.css' %}">
+{% endblock %}
+
+{% block title %} Main {% endblock %}
+
+{% block content %}
+<div class="me">
+    <div class="photo">
+        <div class="square"></div>
+        <img src="../../static/websites/media/photo_me.jpg" alt="photo">
+    </div>
+
+    <div class="introduction">
+        <h2>Fitness Katka</h2>
+        <ul>
+            <li>Jsem fitness trenérka zaměřená převážně na hubnutí žen
+                a s tím spojeným formováním těla pomocí silového a
+                aerobního tréninku
+            </li>
+            <li>Cvičení po porodu</li>
+            <li>Cvičení s problémy pohybového aparátu</li>
+            <li>Rehabilitační cvičení</li>
+            <li>Společné lekce Tabaty</li>
+            <li>Jídelníčky na míru</li>
+        </ul>
+    </div>
+</div>
+
+<div class="offers">
+    <div class="first">
+        <h2>Jídelníčky na míru</h2>
+        <p>Optimálních výsledků můžete při cvičení dosáhnout jen pokud budete mít správně nastavenou stravu. Nevíte si
+            rady kdy co a v jakém množství jíst? Obraťte se na mě. Sestavím vám individuální jídelníček.</p>
+        <div class="cost">
+            <h3>Cena:</h3>
+            <p>1500 Kč</p>
+        </div>
+    </div>
+    <div class="second">
+        <h2>Trénink s trenérkou // 1 hodina</h2>
+        <p>Hledáte-li fitness trenérku, která vám pomůže zhubnout, tvarovat postavu, motivovat a posouvat dál, napište
+            mi či zavolejte. Mojí zásadou je, že cvičení musí hlavně bavit :-)</p>
+        <div class="cost">
+            <h3>Cena:</h3>
+            <p>550 Kč / 1 hodina</p>
+        </div>
+    </div>
+    <div class="third">
+        <h2>Tréninky s trenérkou // 10 lekcí</h2>
+        <p>Přijďte si se mnou zatrénovat! Ukážu vám jak správně cvičit, poradím s jídelníčkem, a hlavně vás budu
+            motivovat a posouvat dál, abyste dosáhli svých cílů! ;)</p>
+        <div class="cost">
+            <h3>Cena:</h3>
+            <p>5000 Kč / 10 lekcí</p>
+        </div>
+    </div>
+</div>
+
+<div class="photo-section">
+    <div id="text">
+        <p id="first">"Když něco opravdu chceš, celý vesmír se spojí, abys to mohl uskutečnit."</p>
+        <p id="second">Paulo Coelho</p>
+    </div>
+    <img src="../../static/websites/media/photo.jpg" alt="photo">
+</div>
+
+<div class="icons">
+    <div class="food">
+        <p>Food</p>
+        <img src="../../static/websites/media/icons/011-diet.png" alt="icon">
+    </div>
+    <div class="tabata">
+        <p>Tabata</p>
+        <img src="../../static/websites/media/icons/001-fitness.png" alt="icon">
+    </div>
+    <div class="fitness">
+        <p>Fitness</p>
+        <img src="../../static/websites/media/icons/008-weight.png" alt="icon">
+    </div>
+    <div class="cardio">
+        <p>Cardio</p>
+        <img src="../../static/websites/media/icons/004-cardio-1.png" alt="icon">
+    </div>
+    <div class="weight-loss">
+        <p>Weight-loss</p>
+        <img src="../../static/websites/media/icons/005-weight-loss.png" alt="icon">
+    </div>
+    <div class="food-aditives">
+        <p>Food aditives</p>
+        <img src="../../static/websites/media/icons/009-supplementary-food.png" alt="icon">
+    </div>
+</div>
+<div class="icons-background">
+    <img src="../../static/websites/media/background.png" alt="background">
+</div>
+
+{% for item in reference %}
+<div class="reference">
+    <img src="{{ item.file.url }}" alt="referent">
+    <div id="ref-text">
+        <p>{{ item.name }}</p>
+        <p>{{ item.reference }}</p>
+    </div>
+</div>
+{% endfor %}
+
+<footer>
+    <div class="social">
+        <p>Tel: 604 265 208</p>
+        <p>E-mail: smetac001@gmail.com</p>
+        <a href="https://www.instagram.com/fitnesskatka/?hl=cs"><img src="../../static/websites/media/instagram.svg"
+                                                                     alt="IG"></a>
+        <a href="https://www.facebook.com/katkafitness/"><img src="../../static/websites/media/facebook.svg"
+                                                              alt="FB"></a>
+    </div>
+    <div class="location">
+        <p>Adresa:</p>
+        <p>Masarykova 24, 400 01 Ústí nad Labem-město-Ústí nad Labem-centrum</p>
+        <p>Otevírací doba:</p>
+        <p>
+            pondělí 6–21<br>
+            úterý 6–21<br>
+            středa 6–21<br>
+            čtvrtek 6–21<br>
+            pátek 6–21<br>
+            sobota 8–21<br>
+            neděle 8–21<br>
+        </p>
+    </div>
+    <div class="contact">
+        <form action="" method="POST">
+            {% csrf_token %}
+            {{ form }}
+            <button id="btn" type="submit">ODESLAT</button>
+        </form>
+    </div>
+</footer>
+{% endblock %}
