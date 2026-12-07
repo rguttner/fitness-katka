@@ -1,6 +1,18 @@
 from django.db import models
-
 from django.utils import timezone
+from django.core.exceptions import ValidationError
+
+
+RESERVATION_TIMES = (
+    '10:00',
+    '11:00',
+    '12:00',
+    '13:00',
+    '14:00',
+    '15:00',
+    '16:00',
+    '17:00',
+)
 
 class Reservation(models.Model):
     name = models.CharField(max_length=120)
@@ -16,3 +28,15 @@ class Reservation(models.Model):
 
     def __str__(self):
         return f"{self.name} — {self.date} {self.time}"
+
+    def clean(self):
+        super().clean()
+
+        if self.date and self.date < timezone.localdate():
+            raise ValidationError({'date': 'Datum rezervace nesmí být v minulosti.'})
+
+        if self.date and self.date.weekday() >= 5:
+            raise ValidationError({'date': 'Rezervace není možné vytvořit o víkendu.'})
+
+        if self.time and self.time.strftime('%H:%M') not in RESERVATION_TIMES:
+            raise ValidationError({'time': 'Vybraný čas není dostupný.'})
